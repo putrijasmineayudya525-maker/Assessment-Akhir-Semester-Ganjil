@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistem penjualan toko online</title>
+</head>
+<body>
+
+<script>
+
+let jumlahTransaksi = 2;
+
+let transaksi = [];
+
+let totalDiskon = 0;
+let totalPendapatan = 0;
+
+for (let i = 1; i <= jumlahTransaksi; i++) {
+
+    let jenisBaju = prompt("Transaksi ke-" + i + "\nJenis baju:");
+    let hargaSatuan = parseInt(prompt("Harga satuan:"));
+    let jumlahBaju = parseInt(prompt("Jumlah baju dibeli:"));
+    let sesi = prompt("Sesi pembelian (pagi/siang/malam):").toLowerCase();
+
+    let totalHarga = hargaSatuan * jumlahBaju;
+    let diskon = 0;
+
+  if (sesi === "pagi") {
+    if (jumlahBaju <= 10) {
+        diskon = 0;
+    } else if (jumlahBaju <= 20) {
+        diskon =
+            (10 * hargaSatuan * 0.05) +
+            ((jumlahBaju - 10) * hargaSatuan * 0.10);
+    } else {
+        diskon =
+            (10 * hargaSatuan * 0.05) +
+            (10 * hargaSatuan * 0.12) +
+            ((jumlahBaju - 20) * hargaSatuan * 0.22);
+    }
+}
+else if (sesi === "malam") {
+
+    if (jumlahBaju <= 10) {
+        diskon = totalHarga * 0.05;
+    } else if (jumlahBaju <= 20) {
+        diskon = totalHarga * 0.15;
+    } else {
+        diskon = totalHarga * 0.25;
+    }
+
+}
+
+
+
+    let bayarAkhir = totalHarga - diskon;
+
+    transaksi.push({
+        jenisBaju,
+        totalHarga,
+        diskon,
+        bayarAkhir
+    });
+
+    console.log("Transaksi ke-" + i);
+    console.log("Jenis Baju :", jenisBaju);
+    console.log("Total Harga :", totalHarga);
+    console.log("Diskon :", diskon);
+    console.log("Total Bayar :", bayarAkhir);
+    console.log("---------------------");
+
+    totalDiskon += diskon;
+    totalPendapatan += bayarAkhir;
+}
+
+console.log("===== REKAP =====");
+console.log("Jumlah Transaksi :", jumlahTransaksi);
+console.log("Total Diskon :", totalDiskon);
+console.log("Total Pendapatan Toko :", totalPendapatan);
+console.log("Rata-rata Pendapatan :", totalPendapatan / jumlahTransaksi);
+
+
+</script>
+</body>
+</html>
